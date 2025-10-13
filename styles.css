@@ -1,0 +1,349 @@
+
+/* Global */
+.formbutton{
+  background-color: #04AA6D;
+
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: url('/PC-clinic/images/satin-soft-blue-rough-abstract-background-design_851755-207731.avif') no-repeat fixed center center/cover;
+}
+
+/* Navbar */
+.navbar {
+  background: #333;
+  color: white;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+.brand-title {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* Search bar */
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  width: 100%;
+  order: 3;
+}
+
+.search-container input {
+  padding: 0.4rem;
+  border-radius: 5px;
+  border: none;
+}
+
+.search-container button {
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 5px;
+}
+
+/* Responsive Navbar */
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    background: #444;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 200px;
+    padding: 1rem;
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .search-container {
+    order: 4;
+    margin-top: 10px;
+  }
+}
+
+/* Main Content */
+.grid-container {
+  display: grid;
+  gap: 1rem;
+  padding: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.dropdown-container {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.image-button {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.overlay-text {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px black;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: white;
+  color: black;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  z-index: 10;
+  text-align: center;
+}
+
+.dropdown-content.show {
+  display: flex;
+}
+
+/* Highlight search result */
+.highlight {
+  background-color: yellow;
+  font-weight: bold;
+}
+
+/* Footer */
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: auto;
+}
+
+.search-container {
+      position: relative;
+      width: fit-content;
+      margin: 20px;
+    }
+
+    /* Resizable search input */
+    .search-container input[type="text"] {
+      padding: 8px 35px 8px 10px;
+      font-size: 16px;
+      resize: horizontal;
+      min-width: 200px;
+    }
+
+    /* Icon button inside the input */
+    .search-container button {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Optional: style for the icon */
+    .search-container button img {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Highlight style */
+    .highlight {
+      background-color: yellow;
+    }
+    
+.active5{
+  background-color: blue;
+} 
+
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #33333300;
+    border-radius: 40px;
+  }
+  a{
+    margin-top: 5px;
+    border-radius: 20px;
+  }
+  .logo{
+    border-radius: 10px;
+    height: 35px;
+    width: 35px;
+    margin-right: 20px;
+    margin-left: 10px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  
+  li {
+    float: left;
+  }
+  
+  li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    transition: 0.3s;
+
+  }
+ul li a{
+  color: white;
+        text-decoration: none;
+        transition: 0.3s;
+}
+  
+  /* Change the link color to #111 (black) on hover */
+  li a:hover {
+    background-color: #111111b3;
+    transition: 0.3s;
+    color: aqua;
+  }
+img{
+    border-radius: 5%;
+   
+    flex-wrap: wrap;
+    margin-right: 50%;
+
+form{
+  width: 500px;
+
+  }  
+}
+.active {
+    background-color: #303dec;
+  }
+.new-img{
+    height: 50px;
+
+  }
+  /* Style inputs with type="text", select elements and textareas */
+input[type=text], select, textarea {
+    width: 100%; /* Full width */
+    padding: 12px; /* Some padding */ 
+    border: 1px solid #ccc; /* Gray border */
+    border-radius: 4px; /* Rounded borders */
+    box-sizing: border-box; /* Make sure that padding and width stays in place */
+    margin-top: 6px; /* Add a top margin */
+    margin-bottom: 16px; /* Bottom margin */
+    resize: vertical /* Allow the user to vertically resize the textarea (not horizontally) */
+  }
+  
+  /* Style the submit button with a specific background color etc */
+  input[type=submit] {
+    background-color: #04AA6D;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  /* When moving the mouse over the submit button, add a darker green color */
+  input[type=submit]:hover {
+    background-color: #45a049;
+  }
+  
+  /* Add a background color and some padding around the form */
+  .container {
+    border-radius: 5px;
+    background-color: #4a484800;
+    padding: 20px;
+    width: 500px;
+  }
+  .services-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.services-contain{
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  flex-wrap: wrap;
+  
+    position: fixed;
+    bottom: 20%;
+    width: 100%;
+    float: right;
+  
+  
+}
+  
+
+
+
+

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | PC Clinic</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+  <div class="navbar-left">
+    <img src="/PC-clinic/images/Screenshot 2025-03-31 133204.png" alt="PC Clinic Logo" class="logo" />
+    <h1 class="brand-title">PC-Clinic</h1>
+  </div>
+
+  <button class="menu-toggle">&#9776;</button>
+
+  <ul class="nav-links">
+    <li><a href="/PC-clinic/index.html">Home</a></li>
+    <li><a href="/PC-clinic/services.html" class="active">Services</a></li>
+    <li><a href="/PC-clinic/contact-us.html">Contact</a></li>
+    <li><a href="/PC-clinic/about-us.html">About</a></li>
+  </ul>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search this page" />
+    <button onclick="searchText()">🔍</button>
+  </div>
+</nav>
+
+  <main>
+    <div class="grid-container">
+      <div class="dropdown-container" onclick="toggleDropdown('dropdown1')">
+        <img src="/PC-clinic/images/OIP.jpg" class="image-button" alt="Repairs" />
+        <div class="overlay-text"><h2>Repairs</h2></div>
+        <div class="dropdown-content" id="dropdown1">
+          service description
+        </div>
+      </div>
+
+      <div class="dropdown-container" onclick="toggleDropdown('dropdown2')">
+        <img src="/PC-clinic/images/hardware replacments.jpg" class="image-button" alt="Hardware Replacements" />
+        <div class="overlay-text"><h2>Hardware Replacements</h2></div>
+        <div class="dropdown-content" id="dropdown2">
+          service description
+        </div>
+      </div>
+
+      <div class="dropdown-container" onclick="toggleDropdown('dropdown3')">
+        <img src="/PC-clinic/images/software installation.jpg" class="image-button" alt="Software Installation" />
+        <div class="overlay-text"><h2>Software Installation</h2></div>
+        <div class="dropdown-content" id="dropdown3">
+          service description
+        </div>
+      </div>
+
+      <div class="dropdown-container" onclick="toggleDropdown('dropdown4')">
+        <img src="/PC-clinic/images/malware removal.jpg" class="image-button" alt="Malware Removal" />
+        <div class="overlay-text"><h2>Malware Removal</h2></div>
+        <div class="dropdown-content" id="dropdown4">
+          service description
+        </div>
+      </div>
+
+      <div class="dropdown-container" onclick="toggleDropdown('dropdown5')">
+        <img src="/PC-clinic/images/data recovery.jpg" class="image-button" alt="Data Recovery" />
+        <div class="overlay-text"><h2>Data Recovery</h2></div>
+        <div class="dropdown-content" id="dropdown5">
+          service description
+        </div>
+      </div>
+    </div>
+  </main>
+
+ <footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About Us</h3>
+            <p>We repair and inspsire futures.</p>
+        </div>
+        
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="/PC-clinic/index.html" >Home</a></li>
+                <li><a href="/PC-clinic/services.html" class="active">Services</a></li>
+                <li><a href="/PC-clinic/contact-us.html">Contact</a></li>
+                <li><a href="/PC-clinic/about-us.html" class="margain-right">About</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="https://www.facebook.com"><img src="/PC-clinic/images/facebook.png" alt="Facebook"></a>
+                <a href="https://www.twitter.com"><img src="/PC-clinic/images/1707226109new-twitter-logo-png.png" alt="Twitter"></a>
+                <a href="https://www.instagram.com"><img src="/PC-clinic/images/instagram.png" alt="Instagram"></a>
+            </div>
+        </div>
+    </div>
+    
+    <p class="footer-bottom">&copy; 2025 YourWebsite. All rights reserved.</p>
+</footer>
+
+  <script>
+    const toggleButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    toggleButton.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    function toggleDropdown(id) {
+      document.querySelectorAll('.dropdown-content').forEach(drop => {
+        if (drop.id !== id) drop.classList.remove('show');
+      });
+      document.getElementById(id).classList.toggle('show');
+    }
+
+    function searchText() {
+      document.querySelectorAll('.highlight').forEach(el => {
+        el.outerHTML = el.innerText;
+      });
+
+      const input = document.getElementById("searchInput");
+      const searchTerm = input.value.trim().toLowerCase();
+      if (!searchTerm) return;
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.nodeValue.toLowerCase().includes(searchTerm)) {
+          const span = document.createElement("span");
+          span.className = "highlight";
+          const regex = new RegExp(`(${searchTerm})`, 'ig');
+          span.innerHTML = node.nodeValue.replace(regex, '<span class="highlight">$1</span>');
+          const temp = document.createElement("div");
+          temp.innerHTML = span.innerHTML;
+          node.parentNode.replaceChild(temp, node);
+        }
+      }
+    }
+  </script>
+  <style>
+    footer {
+      background-color: #000;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .footer-section {
+      flex: 1;
+      min-width: 250px;
+      padding: 10px;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 10px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-section ul li {
+      margin: 5px 0;
+    }
+
+    .footer-section ul li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .social-icons a img {
+      width: 30px;
+      margin: 5px;
+    }
+
+    .footer-bottom {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+  </style>
+</body>
+</html>
