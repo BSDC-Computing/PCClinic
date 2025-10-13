@@ -10,7 +10,7 @@
 body {
   margin: 0;
   font-family: sans-serif;
-  background: url('/PC-clinic/images/satin-soft-blue-rough-abstract-background-design_851755-207731.avif') no-repeat fixed center center/cover;
+  background: url('./images/satin-soft-blue-rough-abstract-background-design_851755-207731.avif') no-repeat fixed center center/cover;
 }
 
 /* Navbar */
